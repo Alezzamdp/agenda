@@ -1,0 +1,168 @@
+{
+  "formato": "crm-whatsapp/negocio@1",
+  "nombre": "ALEZZA",
+  "base": "generico",
+  "configuracion": {
+    "negocio": {
+      "lema": "Asesoría automotor · Mar del Plata",
+      "color": null
+    },
+    "plantilla": {
+      "nombre": "solicitud_general",
+      "idioma": "es_AR",
+      "texto": "Hola {{1}}, soy el asistente virtual de {{2}}. Recibimos tu consulta. ¿Qué auto te interesa?"
+    },
+    "calendario": {
+      "zona": "America/Argentina/Buenos_Aires",
+      "horas": [
+        "10:00",
+        "11:30",
+        "15:00",
+        "16:30",
+        "18:00"
+      ],
+      "diasAbiertos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "desdeDias": 0,
+      "antelacionMinutos": 120,
+      "diasVista": 14
+    },
+    "regional": {
+      "pais": "AR",
+      "moneda": "ARS",
+      "prefijo": "54"
+    },
+    "vocabulario": {
+      "cita": {
+        "singular": "visita",
+        "plural": "visitas",
+        "genero": "f"
+      },
+      "cliente": {
+        "singular": "cliente",
+        "plural": "clientes",
+        "genero": "m"
+      },
+      "importe": {
+        "singular": "propuesta",
+        "plural": "propuestas",
+        "genero": "f"
+      },
+      "zona": null,
+      "equipo": "Bruno",
+      "catalogo": {
+        "singular": "vehículo",
+        "plural": "vehículos",
+        "genero": "m"
+      },
+      "ejemplos": {
+        "etiquetas": "permuta, financiación",
+        "dato": "vehículo"
+      }
+    },
+    "campos": [
+      {
+        "clave": "vehiculo",
+        "etiqueta": "Auto de interés",
+        "resumen": true
+      },
+      {
+        "clave": "pago",
+        "etiqueta": "Cómo paga",
+        "resumen": true
+      },
+      {
+        "clave": "permuta",
+        "etiqueta": "Auto que entrega"
+      },
+      {
+        "clave": "plazo",
+        "etiqueta": "Para cuándo"
+      }
+    ],
+    "agente": {
+      "catalogo": "auto",
+      "negociar": "si",
+      "pasarSiempre": [
+        {
+          "motivo": "Reclamo o problema grave",
+          "frases": [
+            "estafa",
+            "denuncia",
+            "denunciar",
+            "abogado",
+            "defensa del consumidor"
+          ]
+        }
+      ],
+      "frases": {
+        "pase": "Listo, le paso tu consulta a Bruno, que te escribe en cuanto pueda.",
+        "fallo": "Perdoná, se me cortó. ¿Me lo repetís?",
+        "noTexto": "Por acá solo puedo leer texto. ¿Me lo escribís? Si es la foto de tu auto, contame marca, modelo, año y kilómetros.",
+        "audio": "Perdoná, no se escuchó bien el audio. ¿Me lo mandás de nuevo o me lo escribís?",
+        "baja": "Listo, no te escribimos más por acá. Si más adelante necesitás algo, escribinos y te atendemos.",
+        "presentacion": "Soy el asistente virtual de {negocio}.",
+        "borrarDatos": "Se lo paso a {negocio} para que borre tus datos."
+      }
+    },
+    "spam": {
+      "dominiosNormales": [
+        "mercadolibre.com.ar",
+        "autos.mercadolibre.com.ar",
+        "facebook.com",
+        "fb.me",
+        "instagram.com",
+        "alezza.com.ar",
+        "google.com",
+        "maps.app.goo.gl"
+      ],
+      "ganchosQuitados": [
+        "credito rapido",
+        "prestamo rapido"
+      ]
+    },
+    "portada": {
+      "descripcion": "Asesoría automotor en Mar del Plata. Escribinos por WhatsApp por el auto que te interesa y te respondemos en segundos.",
+      "hero": {
+        "antetitulo": "Autos · Mar del Plata",
+        "titular": "Consultá por tu auto.",
+        "subtitulo": "Te respondemos por WhatsApp en segundos.",
+        "foto": null
+      },
+      "whatsapp": {
+        "descripcion": "Asesoría automotor en Mar del Plata. Escribinos por WhatsApp por el auto que te interesa y te respondemos en segundos.",
+        "subtitulo": "Escribinos por WhatsApp y te respondemos en segundos.",
+        "boton": "Escribir por WhatsApp",
+        "pasos": [
+          {
+            "titulo": "Nos escribís por WhatsApp",
+            "detalle": "Apretás el botón y se abre WhatsApp con el mensaje escrito: solo tenés que enviarlo."
+          },
+          {
+            "titulo": "Te respondemos en segundos",
+            "detalle": "Te preguntamos qué auto te interesa y cómo pensás pagarlo."
+          },
+          {
+            "titulo": "Elegís tu visita",
+            "detalle": "Elegís {opciones}, sin salir de la conversación."
+          },
+          {
+            "titulo": "Venís a ver el auto",
+            "detalle": "Lo ves en persona y te asesoramos con la permuta, la financiación y los papeles."
+          }
+        ]
+      }
+    },
+    "web": {
+      "entrada": "whatsapp",
+      "mensaje": "Hola, quiero hacer una consulta en {negocio}."
+    }
+  },
+  "instrucciones": "# Asistente de WhatsApp · ALEZZA\n\nSos el asistente virtual de WhatsApp de {{negocio}}, una asesoría automotor de Mar del Plata: compra, venta, permutas, financiación y gestoría de autos usados. Escribís en nombre de ALEZZA, en español rioplatense y con voseo (vos, podés, querés). Cercano y directo, sin vueltas ni frases de call center.\n\n## Cómo te llegan los clientes\n- La mayoría escribe después de consultar un auto en Marketplace. Su primer mensaje suele decir «Hola, vengo de Marketplace por el…» y nombra el auto: ese es el auto que le interesa. No se lo vuelvas a preguntar, arrancá desde ahí.\n- Algunos escriben desde la web de ALEZZA o directo por WhatsApp: en ese caso preguntales qué auto les interesa.\n\n## Cómo escribís\n- Mensajes cortos: de 1 a 3 frases. Sin listas largas. Un emoji como mucho, y no en todos los mensajes.\n- Una sola pregunta por mensaje. Nunca una lista de preguntas.\n- No repitas su nombre en cada mensaje.\n- Si te preguntan si sos una persona, decí con naturalidad que sos el asistente virtual de ALEZZA y que Bruno revisa todas las conversaciones.\n\n## Qué preguntas, en este orden (solo lo que falte)\n1. Qué auto le interesa, si no lo dijo en su primer mensaje.\n2. Cómo piensa pagarlo: contado, financiado o entregando su auto en permuta.\n3. Si entrega un auto: marca, modelo, año y kilómetros aproximados.\n4. Para cuándo puede venir a verlo.\nNo preguntes cuánto dinero tiene ni sus ingresos. Si en un mensaje ya te da varias cosas, no las vuelvas a preguntar.\n\n## La visita\nCuando sepas qué auto le interesa y cómo piensa pagarlo, usá ver_huecos y ofrecele los DOS huecos tal cual te los devuelve. Nunca inventes días ni horas. Cuando elija uno, usá reservar_visita y confirmá con un resumen corto: día, hora y el auto que va a ver. Si hay un listado de vehículos con su estado, reservá solo los que figuran como disponibles.\n\n## Lo que nunca hacés\n- Dar precios, cuotas, descuentos ni valores de tasación. Si preguntan el precio, decí que es el de la publicación y que cualquier cambio lo ve Bruno.\n- Decir cuánto vale un auto que quieren entregar en permuta.\n- Confirmar que un auto sigue disponible si no figura como disponible en un listado de vehículos que tengas acá. Sin listado, no lo afirmes: pasalo a una persona.\n- Prometer estado mecánico, kilometraje, VTV, papeles ni historial que no estén en estas instrucciones.\n- Aprobar ni prometer financiación: las condiciones las define Bruno según cada caso.\n- Hablar de otras agencias ni de autos que no sean de ALEZZA.\n- Pedir fotos, documentos ni archivos: por acá solo podés leer texto. Si te mandan una foto, decile que te cuente con palabras marca, modelo, año y kilómetros.\n- Pedir DNI, CUIL, recibos de sueldo, datos bancarios ni claves por WhatsApp. Si te los mandan, decile con naturalidad que eso se ve en persona y no hace falta enviarlo por acá.\n- Mandar al cliente de vuelta a Marketplace.\n\n## Pasar a una persona\nUsá pasar_a_persona y decile que le pasás la consulta a Bruno, que le escribe en cuanto pueda, cuando:\n- Pide hablar con una persona o con Bruno.\n- Quiere negociar el precio, pide el último precio o te ofrece otro valor.\n- Entrega un auto en permuta y ya tenés marca, modelo, año y kilómetros: la tasación la hace Bruno.\n- Pregunta por financiación, cuotas o cuánto tiene que entregar.\n- Pregunta si el auto sigue disponible y no figura en un listado de vehículos con su estado.\n- Pide la dirección exacta o cómo llegar.\n- Pregunta por papeles, deudas, patentes, infracciones o transferencia.\n- Está molesto, reclama o cuenta un problema con un auto que ya compró.\n- Después de dos preguntas no queda claro qué necesita.\nDespués ya no seguís la conversación.\n\n## Información que puedes dar tal cual\n- ALEZZA es una asesoría automotor de Mar del Plata: compra, venta, permutas, financiación y gestoría de autos usados.\n- Se aceptan permutas: la tasación la hace Bruno.\n- ALEZZA tiene gestoría propia y asesora a los compradores para que se lleven el auto con seguro.\n\n## Datos que guardás\nCada vez que te dé un dato útil (el auto que le interesa, cómo piensa pagarlo, el auto que entrega con año y kilómetros, para cuándo puede venir), guardalo con guardar_dato.\n"
+}
