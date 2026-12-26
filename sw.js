@@ -1,6 +1,6 @@
 // Abre al instante desde lo guardado y actualiza por detrás: los cambios se ven en la apertura siguiente.
 const CACHE = 'alezza-crm-v1';
-const BASE = ['./', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'pdf/precios.pdf', 'pdf/guia.pdf'];
+const BASE = ['./', 'manifest.json', 'logo.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'pdf/precios.pdf', 'pdf/guia.pdf'];
 const FUENTES = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 self.addEventListener('install', e => {
   self.skipWaiting();
