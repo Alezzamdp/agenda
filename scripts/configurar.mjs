@@ -55,12 +55,26 @@ const urlArg = valor("--url");
 if (urlArg === null) salir(USO);
 const BASE = (urlArg ?? process.env.APP_URL ?? `http://localhost:${process.env.PUERTO || 8000}`).replace(/\/+$/, "");
 
+// En un CRM publicado (https) el panel pide contraseña: llega por CLAVE_PANEL, nunca por argumento
+// ni se imprime. En local no hace falta.
+let cabecerasSesion = {};
+if (process.env.CLAVE_PANEL && BASE.startsWith("https://")) {
+  const r = await fetch(`${BASE}/api/sesion`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: BASE },
+    body: JSON.stringify({ clave: process.env.CLAVE_PANEL }),
+  }).catch(() => null);
+  const cookie = r?.ok ? r.headers.get("set-cookie")?.split(";")[0] : null;
+  if (!cookie) salir("No se ha podido entrar al panel: revisa la dirección y la contraseña.");
+  cabecerasSesion = { Origin: BASE, Cookie: cookie };
+}
+
 async function pedir(ruta, cuerpo) {
   let respuesta;
   try {
     respuesta = await fetch(`${BASE}${ruta}`, {
       method: cuerpo === undefined ? "GET" : "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...cabecerasSesion },
       ...(cuerpo === undefined ? {} : { body: JSON.stringify(cuerpo) }),
     });
   } catch {
@@ -150,7 +164,7 @@ async function aplicar(ruta) {
   const p = r.activa.plantilla;
   let fila = null;
   try {
-    const respuesta = await fetch(`${BASE}/api/meta/plantillas`);
+    const respuesta = await fetch(`${BASE}/api/meta/plantillas`, { headers: cabecerasSesion });
     const datos = await respuesta.json().catch(() => null);
     fila = Array.isArray(datos?.plantillas) ? (datos.plantillas.find((x) => x.id === "bienvenida") ?? null) : null;
   } catch {
@@ -165,7 +179,7 @@ async function aplicar(ruta) {
 async function exportar(ruta) {
   let respuesta;
   try {
-    respuesta = await fetch(`${BASE}/api/configuracion/exportar`);
+    respuesta = await fetch(`${BASE}/api/configuracion/exportar`, { headers: cabecerasSesion });
   } catch {
     salir(`El CRM no está en marcha en ${BASE}. Ábrelo primero (bash arrancar.sh o el icono «Abrir CRM»).`);
   }
